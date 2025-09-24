@@ -6,6 +6,7 @@
 import os
 import requests
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from openai import OpenAI
 
@@ -126,6 +127,15 @@ def agent_reply(user_message, history, max_steps=4):
 # --- FastAPI app ---
 app = FastAPI()
 
+# Add CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 class ChatRequest(BaseModel):
     message: str
     history: list[list[str]] = []
@@ -135,6 +145,7 @@ class ChatResponse(BaseModel):
 
 @app.post("/chat", response_model=ChatResponse)
 def chat(req: ChatRequest):
+    print(f"Received request: message='{req.message}', history={req.history}")
     steps = agent_reply(req.message, req.history)
     return {"steps": steps}
 
