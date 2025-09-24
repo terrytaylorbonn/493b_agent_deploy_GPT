@@ -1,7 +1,6 @@
 
-
-
 # app.py (Phase 4-2: FastAPI Agent Backend)
+# updated version from GPT for P4-3b
 
 import os
 import requests
@@ -128,13 +127,25 @@ def agent_reply(user_message, history, max_steps=4):
 app = FastAPI()
 
 # Add CORS middleware
+# OLD (local only):
+# app.add_middleware(
+#     CORSMiddleware,
+#     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+#     allow_credentials=True,
+#     allow_methods=["*"],
+#     allow_headers=["*"],
+# )
+
+# NEW (local + deployed frontend):
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=["*"],  # ⚠️ in production, replace "*" with your Vercel/Render frontend URLs
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
 
 class ChatRequest(BaseModel):
     message: str

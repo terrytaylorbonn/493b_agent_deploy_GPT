@@ -1,2 +1,9 @@
-gradio>=4.0.0
-openai>=1.0.0
+# === Core dependencies for Phase 4-2 FastAPI backend ===
+# from GPT for P4-3b
+fastapi>=0.110.0     # API framework
+uvicorn[standard]>=0.29.0   # ASGI server for FastAPI
+openai>=1.0.0        # OpenAI GPT client
+requests>=2.31.0     # For DuckDuckGo + Tavily API calls
+
+# Optional:
+# python-multipart  # Needed if you add file uploads later

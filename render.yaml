@@ -1,15 +1,45 @@
+# updated version from GPT for P4-3b
+
 services:
   - type: web
     name: gpt-chat-app
     env: python
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: python app.py
+    
+    # ❌ Old: startCommand: python app.py
+    # ✅ New: use uvicorn to serve FastAPI app
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+
     envVars:
       - key: OPENAI_API_KEY
-        sync: false
+        sync: false   # set manually in Render dashboard or sync from .env
+      - key: TAVILY_API_KEY
+        sync: false   # optional, add if you want Tavily search to work
+
     autoDeploy: true
+
+    # Disk is not needed unless you want persistent storage.
+    # You can safely remove this if you don’t need file uploads.
+    # Keeping it here won't break things though.
     disk:
       name: data
       mountPath: /data
       sizeGB: 1
+
+
+# services:
+#   - type: web
+#     name: gpt-chat-app
+#     env: python
+#     plan: free
+#     buildCommand: pip install -r requirements.txt
+#     startCommand: python app.py
+#     envVars:
+#       - key: OPENAI_API_KEY
+#         sync: false
+#     autoDeploy: true
+#     disk:
+#       name: data
+#       mountPath: /data
+#       sizeGB: 1
