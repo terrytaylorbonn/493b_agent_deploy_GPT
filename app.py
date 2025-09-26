@@ -137,9 +137,21 @@ app = FastAPI()
 # )
 
 # NEW (local + deployed frontend):
+# app.add_middleware(
+#     CORSMiddleware,
+#     allow_origins=["*"],  # ⚠️ in production, replace "*" with your Vercel/Render frontend URLs
+#     allow_credentials=True,
+#     allow_methods=["*"],
+#     allow_headers=["*"],
+# )
+
+# P4-3c CORS
+
+ALLOW_ORIGINS = os.getenv("ALLOW_ORIGINS", "https://four93b-frontend.onrender.com").split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # ⚠️ in production, replace "*" with your Vercel/Render frontend URLs
+    allow_origins=[o.strip() for o in ALLOW_ORIGINS],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
