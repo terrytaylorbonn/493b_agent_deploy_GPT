@@ -46,3 +46,10 @@ Thumbs.db
 
 # Gradio
 flagged/
+
+# RAG Database
+rag_db/
+*.sqlite3
+
+# Corrupted pip files
+=*
