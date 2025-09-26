@@ -1,9 +1,11 @@
-# === Core dependencies for Phase 4-2 FastAPI backend ===
-# from GPT for P4-3b
+# === Core dependencies for Phase 5-1 FastAPI backend with RAG ===
+# Updated for RAG functionality
 fastapi>=0.110.0     # API framework
 uvicorn[standard]>=0.29.0   # ASGI server for FastAPI
 openai>=1.0.0        # OpenAI GPT client
 requests>=2.31.0     # For DuckDuckGo + Tavily API calls
 
-# Optional:
-# python-multipart  # Needed if you add file uploads later
+# === RAG dependencies ===
+chromadb>=0.4.0      # Vector database for RAG
+sentence-transformers>=2.2.0  # Embedding models
+python-multipart>=0.0.6      # File upload support for document ingestion
