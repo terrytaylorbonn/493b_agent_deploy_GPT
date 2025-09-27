@@ -51,5 +51,18 @@ flagged/
 rag_db/
 *.sqlite3
 
+# Fine-Tuning (NEW in Phase 5-3)
+ft_adapters/          # Fine-tuned model adapters and checkpoints
+data/                 # Training data files (contains sensitive FAQ data)
+*.safetensors         # Model weights files
+*.jsonl               # Training data in JSONL format
+checkpoint-*/         # Training checkpoints
+wandb/                # Weights & Biases logging (if used)
+runs/                 # TensorBoard logs (if used)
+
+# Model Cache (NEW)
+~/.cache/huggingface/ # HuggingFace model cache (user-specific)
+.cache/               # Local model cache
+
 # Corrupted pip files
 =*
